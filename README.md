@@ -7,11 +7,25 @@
 **Fast, clean manga chapter & batch downloader for Firefox and Zen Browser.**  
 Auto-detect chapters without scrolling — save as **CBZ**, **PDF**, or **ZIP**.
 
-![Browser](https://img.shields.io/badge/Firefox%20%2F%20Zen-Manifest%20V2-E05A4F?style=flat-square&logo=firefoxbrowser&logoColor=white)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-Install-E05A4F?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/asena-manga-downloader/)
+[![GitHub Release](https://img.shields.io/github/v/release/KaanAlper/asena-manga-downloader?style=for-the-badge&color=312E81)](https://github.com/KaanAlper/asena-manga-downloader/releases/latest)
+
 ![Formats](https://img.shields.io/badge/Formats-CBZ%20%7C%20PDF%20%7C%20ZIP-312E81?style=flat-square)
 ![Images](https://img.shields.io/badge/Images-Original%20%7C%20WebP%20%7C%20JPG%20%7C%20PNG-22C55E?style=flat-square)
 ![Clean](https://img.shields.io/badge/Zero%20Ads%20%26%20Trackers-100%25%20Local-64748B?style=flat-square)
 
+</div>
+
+---
+
+## Screenshots
+
+<div align="center">
+  <img src="screenshots/batch-chapters.png" alt="Batch Chapter Scanner & Sortable List" width="820" />
+  <br /><br />
+  <img src="screenshots/batch-download.png" alt="Format & Download Controls" width="820" />
+  <br /><br />
+  <img src="screenshots/popup.png" alt="Toolbar Popup" width="320" />
 </div>
 
 ---
@@ -43,14 +57,13 @@ MySeries.zip                    MySeries.zip                    MySeries.zip
 
 ## Installation (Firefox & Zen Browser)
 
-### Option 1 — Quick Load (Temporary)
+### Option 1 — Firefox Add-ons Store (Recommended)
+Install directly from **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/asena-manga-downloader/)** — works permanently on Firefox, Zen Browser, and Firefox for Android with automatic updates.
+
+### Option 2 — Quick Local Load (Temporary)
 1. Open `about:debugging#/runtime/this-firefox` in your browser.
 2. Click **Load Temporary Add-on...**
 3. Select [`manifest.json`](./manifest.json).
-
-### Option 2 — Permanent Install (`.xpi`)
-- **Signed via Mozilla AMO (Recommended):** Upload `asena-manga-downloader.xpi` to [Firefox Add-on Developer Hub](https://addons.mozilla.org/developers/) as **On your own (Unlisted)**, download the signed `.xpi`, and drag it into Firefox / Zen.
-- **Unsigned (Zen / Developer Edition):** Set `xpinstall.signatures.required` to `false` in `about:config`, then drag and drop `asena-manga-downloader.xpi` into the browser window.
 
 ---
 
