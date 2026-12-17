@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "asena-manga-downloader@kaanalper.dev": {
+      "updates": [
+        {
+          "version": "2.0.0",
+          "update_link": "https://github.com/KaanAlper/asena-manga-downloader/releases/download/v2.0.0/asena-manga-downloader.xpi"
+        }
+      ]
+    }
+  }
+}

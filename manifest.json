@@ -24,12 +24,16 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "asena-manga-downloader@kaanalper.dev",
-      "strict_min_version": "102.0",
+      "strict_min_version": "109.0",
+      "update_url": "https://raw.githubusercontent.com/KaanAlper/asena-manga-downloader/main/updates.json",
       "data_collection_permissions": {
         "required": [
           "none"
         ]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "120.0"
     }
   },
   "background": {
