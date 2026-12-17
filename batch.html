@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asena Manga Downloader Extension</title>
+  <link rel="stylesheet" href="batch.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icon/48.png" alt="" class="brand-icon" />
+        <div>
+          <h1>Asena Manga Downloader</h1>
+          <p class="subtitle">Fast chapter scanning without scrolling • Save as CBZ, PDF, or ZIP</p>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge">Ready</span>
+    </header>
+
+    <!-- 1. Source & Scan -->
+    <section class="card">
+      <h2>1. Manga Source</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Manga Page URL</span>
+          <input id="seriesUrl" type="url" placeholder="https://example.com/manga/my-series" />
+        </label>
+        <label class="field">
+          <span>Series Name (ZIP / Folder Name)</span>
+          <input id="seriesName" type="text" placeholder="Auto-detected (e.g. MySeries)" />
+        </label>
+      </div>
+
+      <div class="grid-pattern">
+        <label class="field">
+          <span>Chapter URL Pattern</span>
+          <div class="input-with-badge">
+            <input id="patternInput" type="text" placeholder="https://example.com/manga/my-series/chapter-12" />
+            <span id="autoDetectedBadge" class="auto-badge hidden">✓ Auto-detected</span>
+          </div>
+        </label>
+        <div class="btn-row align-end">
+          <button id="scanBtn" class="btn primary" type="button">Scan Chapters</button>
+          <button id="toggleGenBtn" class="btn secondary" type="button">Manual Range</button>
+        </div>
+      </div>
+
+      <div id="generatorBox" class="generator-box hidden">
+        <div class="gen-row">
+          <label class="field small">
+            <span>From Chapter</span>
+            <input id="genStart" type="number" min="0" step="1" value="1" />
+          </label>
+          <label class="field small">
+            <span>To Chapter</span>
+            <input id="genEnd" type="number" min="1" step="1" value="50" />
+          </label>
+          <button id="generateBtn" class="btn secondary" type="button">Create List</button>
+        </div>
+        <p class="hint">Missing chapters? Enter a start and end number to build the chapter list automatically.</p>
+      </div>
+    </section>
+
+    <!-- 2. Chapter List -->
+    <section class="card">
+      <div class="section-head">
+        <h2>2. Chapters <span id="chapterCountBadge" class="pill">0 chapters</span></h2>
+        <div class="toolbar">
+          <input id="searchInput" type="text" class="mini-input" placeholder="Search chapters..." />
+          <input id="rangeInput" type="text" class="mini-input range-input" placeholder="Range: 1-50" />
+          <button id="applyRangeBtn" class="btn ghost small-btn" type="button">Select Range</button>
+        </div>
+      </div>
+
+      <div class="list-controls">
+        <label class="master-check">
+          <input id="masterSelectAll" type="checkbox" />
+          <span>Select all chapters</span>
+        </label>
+
+        <div class="sort-bar" role="group" aria-label="Sort chapters">
+          <span class="sort-label">Sort:</span>
+          <button class="sort-btn active" data-sort="num" type="button">Number <span class="sort-arrow">↑</span></button>
+          <button class="sort-btn" data-sort="title" type="button">Name <span class="sort-arrow"></span></button>
+          <button class="sort-btn" data-sort="date" type="button">Release Date <span class="sort-arrow"></span></button>
+          <button class="sort-btn" data-sort="page" type="button">Page Order <span class="sort-arrow"></span></button>
+          <span id="manualOrderTag" class="pill manual-tag hidden">Custom Order</span>
+        </div>
+      </div>
+
+      <div id="chapterList" class="chapter-list">
+        <div class="empty-state">Enter a manga page URL above and click <strong>Scan Chapters</strong>.</div>
+      </div>
+    </section>
+
+    <!-- 3. Download Settings & Progress -->
+    <section class="card">
+      <div class="section-head">
+        <h2>3. Format &amp; Download</h2>
+        <span id="structurePreview" class="pill preview-pill">MySeries.zip → chapter-001.cbz → 001.webp</span>
+      </div>
+
+      <div class="format-strip">
+        <div class="format-group">
+          <span class="field-label">Chapter Format</span>
+          <div class="seg-group" id="chapterFormatGroup" role="group" aria-label="Chapter format">
+            <button type="button" class="seg-btn active" data-value="cbz">CBZ</button>
+            <button type="button" class="seg-btn" data-value="pdf">PDF</button>
+            <button type="button" class="seg-btn" data-value="zip">Image ZIP</button>
+          </div>
+        </div>
+
+        <div class="format-group" id="imageFormatGroupWrap">
+          <span class="field-label">Image Format</span>
+          <div class="seg-group" id="imageFormatGroup" role="group" aria-label="Image format">
+            <button type="button" class="seg-btn active" data-value="original">Original</button>
+            <button type="button" class="seg-btn" data-value="webp">WebP</button>
+            <button type="button" class="seg-btn" data-value="jpg">JPG</button>
+            <button type="button" class="seg-btn" data-value="png">PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <label class="field">
+          <span>Save Mode</span>
+          <select id="outputMode">
+            <option value="zip" selected>Single ZIP (MySeries.zip with all chapters)</option>
+            <option value="folder">Separate Files (Downloads/MySeries/*)</option>
+          </select>
+        </label>
+
+        <label class="field" id="splitField">
+          <span>Auto-Split ZIP Size (MB, 0 = no split)</span>
+          <input id="splitMb" type="number" min="0" step="50" value="500" />
+        </label>
+
+        <label class="field">
+          <span>Chapter File Name</span>
+          <input id="fileTemplate" type="text" value="chapter-{n}.cbz" />
+        </label>
+      </div>
+
+      <div class="grid-3 compact-row">
+        <label class="field">
+          <span>Parallel Pages</span>
+          <input id="concurrency" type="number" min="1" max="10" value="4" />
+        </label>
+        <label class="field">
+          <span>Delay Between Chapters (ms)</span>
+          <input id="chapterDelay" type="number" min="0" max="5000" step="50" value="250" />
+        </label>
+        <div class="checkbox-group">
+          <label class="check-label">
+            <input id="zeroPad" type="checkbox" checked />
+            <span>Pad numbers with zeros (<code>chapter-001</code>)</span>
+          </label>
+          <label class="check-label">
+            <input id="jsFallback" type="checkbox" />
+            <span>Background tab fallback (if 0 images found)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button id="startBtn" class="btn primary large" type="button" disabled>Start Download</button>
+        <button id="pauseBtn" class="btn secondary large hidden" type="button">Pause</button>
+        <button id="cancelBtn" class="btn danger large hidden" type="button">Cancel</button>
+        <span id="summaryText" class="summary-text"></span>
+      </div>
+
+      <div id="progressArea" class="progress-area hidden">
+        <div class="progress-meta">
+          <span id="progressLabel">Preparing...</span>
+          <span id="progressStats">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="logBox" class="log-box hidden"></div>
+    </section>
+  </div>
+
+  <script src="lib/zip.js"></script>
+  <script src="lib/pdf.js"></script>
+  <script src="lib/chapter-parser.js"></script>
+  <script src="batch.js"></script>
+</body>
+</html>
