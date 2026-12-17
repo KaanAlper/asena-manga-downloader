@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asena Manga Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon/48.png" alt="" class="brand-icon" />
+        <h1>Asena Manga Downloader</h1>
+      </div>
+    </header>
+
+    <section class="count-panel" aria-live="polite">
+      <strong id="pageCount">0</strong>
+      <span id="pageLabel">image sources</span>
+    </section>
+
+    <div class="progress-track">
+      <span id="progressFill" class="progress-fill"></span>
+    </div>
+
+    <div class="action-row">
+      <button id="primaryBtn" class="primary-action" type="button">
+        <span id="primaryText">Detect manga images</span>
+      </button>
+      <button id="pdfBtn" class="pdf-action hidden" type="button" title="Download as PDF">PDF</button>
+    </div>
+
+    <p id="statusLine" class="status-line">Ready to scan this page.</p>
+
+    <section class="batch-panel" aria-label="Batch Downloader">
+      <span class="batch-eyebrow">Batch Downloader</span>
+      <h2>Download all chapters at once</h2>
+      <p>Auto-detect chapters and save as CBZ, PDF, or ZIP.</p>
+      <button id="openBatchBtn" class="batch-cta" type="button">
+        <span>Open Batch Downloader</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="lib/zip.js"></script>
+  <script src="lib/pdf.js"></script>
+  <script src="lib/chapter-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

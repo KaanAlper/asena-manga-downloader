@@ -1,13 +1,14 @@
 <div align="center">
 
-<img src="icon/128.png" width="88" height="88" alt="Asena Manga Downloader Icon" />
+<img src="mozilla/icon/128.png" width="88" height="88" alt="Asena Manga Downloader Icon" />
 
 # Asena Manga Downloader Extension
 
-**Fast, clean manga chapter & batch downloader for Firefox and Zen Browser.**  
+**Fast, clean manga chapter & batch downloader for Firefox, Zen, Chrome, Brave, and Edge.**  
 Auto-detect chapters without scrolling — save as **CBZ**, **PDF**, or **ZIP**.
 
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-Install-E05A4F?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/asena-manga-downloader/)
+[![Chromium](https://img.shields.io/badge/Chrome%20%2F%20Brave%20%2F%20Edge-MV3%20ZIP-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/KaanAlper/asena-manga-downloader/releases/latest)
 [![GitHub Release](https://img.shields.io/github/v/release/KaanAlper/asena-manga-downloader?style=for-the-badge&color=312E81)](https://github.com/KaanAlper/asena-manga-downloader/releases/latest)
 
 ![Formats](https://img.shields.io/badge/Formats-CBZ%20%7C%20PDF%20%7C%20ZIP-312E81?style=flat-square)
@@ -37,7 +38,7 @@ Auto-detect chapters without scrolling — save as **CBZ**, **PDF**, or **ZIP**.
 - **Smart Chapter Controls** — Check/uncheck chapters (with a master select-all toggle), sort by **Number, Name, Release Date, or Page Order** (click again to reverse without losing your ticks), and drag-and-drop or move rows manually.
 - **Multiple Output Formats** — Save each chapter as **CBZ**, **PDF**, or **Image ZIP**, with optional **WebP / JPG / PNG** conversion.
 - **Large Series Friendly** — Bundle everything into one ZIP, auto-split by size (MB), or save chapters straight to `Downloads/MySeries/`.
-- **Single-Chapter Mode Included** — Quick one-click download right from the toolbar popup while reading.
+- **Cross-Browser** — Native **Manifest V2** build for Firefox/Zen (`mozilla/`) and native **Manifest V3** build for Chrome/Brave/Edge (`chromium/`).
 
 ---
 
@@ -55,26 +56,24 @@ MySeries.zip                    MySeries.zip                    MySeries.zip
 
 ---
 
-## Installation (Firefox & Zen Browser)
+## Installation
 
-### Option 1 — Firefox Add-ons Store (Recommended)
-Install directly from **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/asena-manga-downloader/)** — works permanently on Firefox, Zen Browser, and Firefox for Android with automatic updates.
+### Firefox & Zen Browser (`mozilla/`)
+- **Recommended:** Install directly from **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/asena-manga-downloader/)** (automatic updates, works on Firefox, Zen, and Firefox for Android).
+- **Local / Temporary Load:** Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on...** → select [`mozilla/manifest.json`](./mozilla/manifest.json).
 
-### Option 2 — Quick Local Load (Temporary)
-1. Open `about:debugging#/runtime/this-firefox` in your browser.
-2. Click **Load Temporary Add-on...**
-3. Select [`manifest.json`](./manifest.json).
+### Chrome, Brave, Edge, Vivaldi, Opera (`chromium/`)
+1. Download `asena-manga-downloader-chromium.zip` from **[Releases](https://github.com/KaanAlper/asena-manga-downloader/releases/latest)** and unzip it (or use the [`chromium/`](./chromium) folder directly).
+2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
+3. Enable **Developer mode** (top right).
+4. Click **Load unpacked** and select the `chromium/` folder.
 
 ---
 
-## Project Structure
+## Repository Structure
 
 | Path | Description |
 | --- | --- |
-| `manifest.json` | Firefox / Zen Manifest V2 configuration |
-| `batch.html`, `batch.js`, `batch.css` | Full-tab Batch Downloader UI & download engine |
-| `lib/chapter-parser.js` | Series title, chapter link, date, and zero-scroll image parser |
-| `lib/zip.js` | Pure-JS STORE ZIP32 / CBZ writer (UTF-8 + CRC32) |
-| `lib/pdf.js` | Pure-JS PDF 1.4 writer (1 image per page, exact aspect ratio) |
-| `lib/batch-referer.js` | Scoped `Referer` header helper for hotlink-protected image CDNs |
-| `popup.html`, `downloader.html`, `background.js` | Single-chapter popup & downloader |
+| `mozilla/` | Firefox & Zen Browser extension (Manifest V2, `webRequestBlocking`) |
+| `chromium/` | Chrome, Brave & Edge extension (Manifest V3, Service Worker + `declarativeNetRequest`) |
+| `screenshots/` | Store & README showcase screenshots |

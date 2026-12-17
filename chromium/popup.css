@@ -1,0 +1,196 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 334px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #fdfaf5;
+  color: #1c1917;
+}
+
+.popup-shell {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.count-panel {
+  background: #ffffff;
+  border: 1px solid #e7e2d9;
+  border-radius: 12px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.count-panel strong {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  color: #e04637;
+}
+
+.count-panel span {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #292524;
+}
+
+.progress-track {
+  height: 5px;
+  background: #ece6dc;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e04637, #f97316);
+  transition: width 0.2s ease;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.primary-action {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #e74d3d, #d83b2c);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.primary-action:hover:not(:disabled) {
+  opacity: 0.94;
+}
+
+.primary-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pdf-action {
+  border: 1px solid #d6cfc3;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #292524;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.pdf-action:hover:not(:disabled) {
+  background: #f5f0e8;
+}
+
+.status-line {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #f7f3eb;
+  border: 1px solid #e7e2d9;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #44403c;
+}
+
+.batch-panel {
+  background: linear-gradient(145deg, #271b24, #17151c 60%, #1d141c);
+  border: 1px solid #3c2937;
+  border-radius: 12px;
+  padding: 14px;
+  color: #fafaf9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.batch-eyebrow {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f9a8d4;
+  background: rgba(244, 114, 182, 0.14);
+  border: 1px solid rgba(244, 114, 182, 0.3);
+}
+
+.batch-panel h2 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.batch-panel p {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #d6d3d1;
+  line-height: 1.4;
+}
+
+.batch-cta {
+  width: 100%;
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.batch-cta:hover {
+  background: rgba(244, 114, 182, 0.16);
+}
+
+.hidden {
+  display: none !important;
+}

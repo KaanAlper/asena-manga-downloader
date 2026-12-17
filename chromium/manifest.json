@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Asena Manga Downloader Extension",
+  "description": "Download a single chapter or batch-download full manga series as CBZ, PDF, or ZIP.",
+  "version": "2.0.0",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "128": "icon/128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "downloads",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Asena Manga Downloader Extension",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon/16.png",
+      "32": "icon/32.png",
+      "48": "icon/48.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "batch.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
