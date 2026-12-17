@@ -930,8 +930,15 @@
   updateStructurePreview();
   updateSortUI();
 
-  // Auto-scan if opened from a manga page via popup
+  // Auto-scan only if opened from a specific manga page (not a site's root homepage)
   if (seriesUrlEl.value) {
-    scanChapters();
+    try {
+      const u = new URL(seriesUrlEl.value);
+      if (u.pathname && u.pathname !== "/") {
+        scanChapters();
+      }
+    } catch {
+      // ignore
+    }
   }
 })();
